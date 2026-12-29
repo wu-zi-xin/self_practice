@@ -1,0 +1,41 @@
+[
+  {
+    "categoryId": "ielts",
+    "categoryTitle": "雅思單字",
+    "units": [
+      {
+        "unitId": "ielts-u1",
+        "unitTitle": "Unit 1",
+        "pages": [
+          { "pageId": "ielts-u1-p12", "label": "p.12 (01-10)", "file": "./data/ielts/unit-1/01-10.json" }
+        ]
+      }
+    ]
+  },
+  {
+    "categoryId": "sentences",
+    "categoryTitle": "日常句子",
+    "units": [
+      {
+        "unitId": "sent-u1",
+        "unitTitle": "Unit 1",
+        "pages": [
+          { "pageId": "sent-u1-p05", "label": "p.5 示例", "file": "./data/sentences/unit-1/01-10.json" }
+        ]
+      }
+    ]
+  },
+  {
+    "categoryId": "daily",
+    "categoryTitle": "日常生活單字",
+    "units": [
+      {
+        "unitId": "daily-u1",
+        "unitTitle": "Unit 1",
+        "pages": [
+          { "pageId": "daily-u1-p08", "label": "p.8 示例", "file": "./data/daily/unit-1/01-10.json" }
+        ]
+      }
+    ]
+  }
+]

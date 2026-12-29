@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "term": "monologue",
+    "ipa": "[ˋmɑnə͵lɔg]",
+    "pos": "n.",
+    "stars": "★★☆",
+    "meaning": "獨白",
+    "chunkEn": "Phone messages are a type of monologue.",
+    "chunkZh": "電話留言是一種獨白。",
+    "note": "【適用情境】\n戲劇表演、脫口秀、電影裡角色的獨角戲或內心獨白；也用來形容語音信箱留言，或聊天時對方一直自說自話、沒讓別人插話的「單向講話」。\n\n反義：dialogue [ˋdaɪə͵lɔg] n. 對白"
+  },
+  {
+    "id": 2,
+    "term": "excerpt",
+    "ipa": "[ˋɛksɝpt]",
+    "pos": "n.",
+    "stars": "★★☆",
+    "meaning": "摘錄",
+    "chunkEn": "Here's an excerpt of the professor's speech for your reference.",
+    "chunkZh": "這裡是教授演講的一份摘錄，供你參考。",
+    "note": "【適用情境】\n學術論文引用、新聞報導、演講稿、書評或影片預告中，從完整內容裡「節錄出來的一小段」。雅思閱讀與聽力講義也常出現這個字。"
+  },
+  {
+    "id": 3,
+    "term": "documentation",
+    "ipa": "[͵dɑkjəmɛnˋteʃən]",
+    "pos": "n.",
+    "stars": "★★★",
+    "meaning": "紀錄；證明文件",
+    "chunkEn": "Ben's passport application was rejected because he failed to supply the correct documentation.",
+    "chunkZh": "班的護照申請被拒，因為他沒有提供正確的文件。",
+    "note": "【適用情境】\n1. 行政與簽證辦理：護照、銀行開戶、報稅或入職時需要提交的「證明文件集合」。\n2. 工程與 IT 領域：指系統的「技術文件 / 使用手冊 / 操作紀錄」（如 API documentation）。\n\n衍生：\n(1) document [ˋdɑkjə͵mɛnt] vt. 紀錄 & [ˋdɑkjəmənt] n. 檔案；資料\n(2) documentary [͵dɑkjəˋmɛntərɪ] n. 紀錄片\n(3) documentative [͵dɑkjəˋmɛntətɪv] a. 紀錄的"
+  },
+  {
+    "id": 4,
+    "term": "sentimental value",
+    "ipa": "[͵sɛntəˋmɛntḷ]",
+    "pos": "n. phr.",
+    "stars": "★★☆",
+    "meaning": "紀念價值",
+    "chunkEn": "Jim kept his old basketball shoes because of their sentimental value.",
+    "chunkZh": "吉姆留著他的舊籃球鞋，因為它們有紀念價值。",
+    "note": "【適用情境】\n討論舊照片、老物件、家人送的禮物或二手收藏品時使用。東西本身不一定值錢，但對當事人有特殊回憶或情感意義。\n\nTip：sentimental value 字面意義是「情感價值」，由於涉及物品皆為舊物，因此中文譯成「紀念價值」較為準確。"
+  },
+  {
+    "id": 5,
+    "term": "megapixel",
+    "ipa": "[ˋmɛgə͵pɪksḷ]",
+    "pos": "n.",
+    "stars": "★★★",
+    "meaning": "百萬畫素",
+    "chunkEn": "The camera on my new phone has a resolution of 12 megapixels.",
+    "chunkZh": "我新手機的相機有一千兩百萬畫素。",
+    "note": "【適用情境】\n挑選手機、單眼相機、監視器或比對數位影像規格書（spec）時，用來描述鏡頭感光元件解析度的單位（常縮寫為 MP）。\n\nTip：百萬畫素是相機鏡頭解析度的單位，目前科技已到達數千萬畫素，英文則說 tens of megapixels，也就是「百萬畫素的數十倍」。"
+  },
+  {
+    "id": 6,
+    "term": "flow chart",
+    "ipa": "",
+    "pos": "n. phr.",
+    "stars": "★★★",
+    "meaning": "流程圖",
+    "chunkEn": "The flow chart is too complicated for me to comprehend.",
+    "chunkZh": "這流程圖複雜到我無法理解。",
+    "note": "【適用情境】\n1. 職場與工程：用來拆解 SOP、網路封包傳遞路徑、程式邏輯判斷或客服處理步驟。\n2. 考試：雅思聽力或閱讀中，常搭配製程說明或申請流程圖一起出現。\n\nTip：流程圖在雅思聽力考題中最常出現，以填充題型態居多。"
+  },
+  {
+    "id": 7,
+    "term": "diagram",
+    "ipa": "[ˋdaɪə͵græm]",
+    "pos": "n.",
+    "stars": "★★★",
+    "meaning": "圖表",
+    "chunkEn": "The diagram shows the complicated relationships among European royal families in the Middle Ages.",
+    "chunkZh": "這張圖顯示中世紀歐洲皇室間的複雜關係。",
+    "note": "【適用情境】\n需要用線條、方塊或示意圖解釋「構造、架構或關係」的地方，例如：網路拓撲圖（network diagram）、建築平面圖、機器拆解圖、家族關係圖或雅思寫作 Task 1 圖表題。\n\nTip：table 指表格，其餘 diagram, chart, graph 都跟圖表有關，考點多在圖內。"
+  },
+  {
+    "id": 8,
+    "term": "multiple choice",
+    "ipa": "[ˋmʌltəpḷ]",
+    "pos": "n. phr.",
+    "stars": "★★★",
+    "meaning": "選擇題",
+    "chunkEn": "There were only multiple choice questions in our exam.",
+    "chunkZh": "我們的考試只有選擇題。",
+    "note": "【適用情境】\n學校考試、證照檢定（如多益、CCNA）、線上問卷表單中，列出 A/B/C/D 等多個選項讓你作答的題型。\n\nTip：multiple choice 通常是指「單選題」（選項有多個），若考複選題會另外提示。"
+  },
+  {
+    "id": 9,
+    "term": "modify",
+    "ipa": "[ˋmɑdə͵faɪ]",
+    "pos": "vt.",
+    "stars": "★★★",
+    "meaning": "修正；修改",
+    "chunkEn": "Ross had to modify his report several times before he could submit it.",
+    "chunkZh": "羅斯得把他的報告修改好幾次才終於可以交出去。",
+    "note": "【適用情境】\n偏重「局部調整、改良或微調」，例如：修改報告、改程式碼、調整系統設定檔（config）、修改條款或改裝硬體零件。\n\n同義：change\n三態：modify, modified, modified\n衍生：modification (n.) / modifier (n.)"
+  },
+  {
+    "id": 10,
+    "term": "incomplete",
+    "ipa": "[͵ɪnkəmˋplit]",
+    "pos": "a.",
+    "stars": "★★★",
+    "meaning": "不完整的",
+    "chunkEn": "It is said that the painter's last work was actually incomplete.",
+    "chunkZh": "聽說這畫家的最後一幅作品其實並未完成。",
+    "note": "【適用情境】\n常用在表單資料沒填完、下載檔案損毀/不完整、作業未完成、報告缺少數據，或藝術作品尚未完工的狀態。\n\n反義：complete [kəmˋplit] a. 完整的 & vt. 完成"
+  }
+]
