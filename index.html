@@ -246,8 +246,19 @@
     .quiz-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .quiz-input { flex: 1; min-width: 190px; min-height: 46px; }
 
+    /* 題目提示文字樣式 */
+    .quiz-hint {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
+      padding-left: 4px;
+    }
+    .quiz-hint strong {
+      color: var(--text);
+    }
+
     /* 加胖的多行句子練習輸入框 */
-    .sentence-block { display: flex; flex-direction: column; gap: 8px; }
+    .sentence-block { display: flex; flex-direction: column; gap: 6px; }
     .sentence-input {
       width: 100%;
       min-height: 92px;
@@ -257,7 +268,7 @@
       resize: vertical;
     }
     .sentence-input:focus, .quiz-input:focus { outline: none; border-color: var(--accent); }
-    .sentence-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .sentence-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; margin-top: 2px; }
 
     .feedback { font-size: 0.95rem; font-weight: 600; }
     .feedback.ok { color: var(--success); }
@@ -691,13 +702,18 @@
           <div class="chunk-zh mask mask-zh" onclick="this.classList.toggle('revealed')">${item.chunkZh}</div>
         </div>
         <div class="practice-section">
-          <div class="quiz-row">
-            <input type="text" class="quiz-input" placeholder="拼寫「${item.meaning}」：" data-answer="${item.term}" onkeydown="if(event.key==='Enter') checkAnswer(this, ${item.id})">
-            <button onclick="checkAnswer(this.previousElementSibling, ${item.id})">檢查</button>
-            <span class="feedback" id="fb-${item.id}"></span>
+          <div>
+            <div class="quiz-row">
+              <input type="text" class="quiz-input" placeholder="拼寫「${item.meaning}」：" data-answer="${item.term}" onkeydown="if(event.key==='Enter') checkAnswer(this, ${item.id})">
+              <button onclick="checkAnswer(this.previousElementSibling, ${item.id})">檢查</button>
+              <span class="feedback" id="fb-${item.id}"></span>
+            </div>
+            <div class="quiz-hint">題目提示：<strong>${item.meaning}</strong>（${item.pos}）</div>
           </div>
+
           <div class="sentence-block">
             <textarea class="sentence-input" id="typed-sent-${item.id}" placeholder="請在此輸入完整英文例句，方便檢查拼寫與句型..."></textarea>
+            <div class="quiz-hint">中文例句：${item.chunkZh}</div>
             <div class="sentence-actions">
               <button onclick="clearSentence(${item.id})">清除</button>
               <button onclick="checkSentence(${item.id})">檢查句子</button>
