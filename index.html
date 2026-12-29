@@ -74,8 +74,16 @@
     }
     .cat-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .sub-nav { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .sub-nav select { flex: 1; min-width: 120px; }
+    /* 動態單元 + 子目錄選單列 + 一鍵加入複習註記 */
+    .sub-nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .sub-nav select { flex: 1; min-width: 110px; }
+    .nav-btn { padding: 8px 10px; font-size: 0.88rem; white-space: nowrap; }
+    .pin-btn {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent);
+      font-weight: 600;
+    }
 
     button, select, input[type="text"], input[type="date"] {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
@@ -83,55 +91,34 @@
     }
     button { cursor: pointer; }
     button:hover { border-color: var(--accent); color: var(--accent); }
-    button.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     button.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1.2s infinite; }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
 
     .container { max-width: 960px; margin: 16px auto; padding: 0 14px; }
 
-    /* 單元進度與複習看板 */
+    /* 複習註記區 */
     .tracker-panel {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 14px;
+      padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column; gap: 10px;
     }
     .tracker-row-title {
-      font-size: 0.95rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+      font-size: 0.95rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
-    .bookmark-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-    .bookmark-row input[type="text"] { flex: 1; min-width: 150px; }
-    .bookmark-row input[type="date"] { min-width: 135px; }
-
-    /* 動態單元標籤區 */
-    .tag-row {
-      display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px;
-    }
-    .unit-tag {
-      display: inline-flex; align-items: center; gap: 4px;
-      padding: 4px 10px; border-radius: 99px; font-size: 0.88rem;
-      background: var(--bg); border: 1px solid var(--border); color: var(--text); cursor: pointer;
-    }
-    .unit-tag.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); font-weight: 700; }
-    .unit-tag-del {
-      display: inline-flex; align-items: center; justify-content: center;
-      margin-left: 2px; font-size: 0.85rem; color: var(--muted); padding: 0 2px; border-radius: 50%;
-    }
-    .unit-tag-del:hover { color: var(--danger); }
-    .add-tag-btn {
-      min-height: 30px; padding: 2px 10px; border-radius: 99px; font-size: 0.85rem; border-style: dashed;
-    }
-
-    .review-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .review-list { display: flex; flex-direction: column; gap: 6px; }
     .review-item {
       display: flex; justify-content: space-between; align-items: center; gap: 8px;
       padding: 10px 12px; border-radius: 8px; background: var(--bg); border: 1px solid var(--border); font-size: 0.94rem;
     }
-    .review-item-main { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
+    .review-item-main {
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; cursor: pointer;
+    }
+    .review-item-main:hover .review-text { color: var(--accent); text-decoration: underline; }
     .review-badge {
       padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--accent);
       font-size: 0.82rem; font-weight: 700; white-space: nowrap;
     }
-    .review-date { font-size: 0.8rem; color: var(--muted); }
-    .review-del-btn { min-height: 32px; padding: 2px 10px; font-size: 0.85rem; color: var(--success); }
+    .review-date { font-size: 0.82rem; color: var(--muted); }
+    .review-del-btn { min-height: 32px; padding: 2px 10px; font-size: 0.85rem; color: var(--danger); }
     .empty-tip { font-size: 0.88rem; color: var(--muted); }
 
     /* 抽屜選單 */
@@ -182,7 +169,7 @@
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
-      padding: 20px; margin-bottom: 18px; transition: border-color 0.2s, box-shadow 0.3s; scroll-margin-top: 190px;
+      padding: 20px; margin-bottom: 18px; transition: border-color 0.2s, box-shadow 0.3s; scroll-margin-top: 200px;
     }
     .card.mastered { border-left: 5px solid var(--success); }
     .card.highlight { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
@@ -249,11 +236,16 @@
     </div>
   </div>
 
+  <!-- 大分類：雅思單字 / 日常句子 / 日常生活單字 -->
   <div class="cat-tabs" id="catTabs"></div>
 
+  <!-- 動態單元 + 子目錄選單列 + 一鍵加入複習註記 -->
   <div class="sub-nav">
     <select id="unitSelect" title="選擇單元"></select>
-    <select id="pageSelect" title="選擇頁碼"></select>
+    <button class="nav-btn" id="addUnitBtn" title="新增單元">＋單元</button>
+    <select id="pageSelect" title="選擇子目錄 / 頁碼"></select>
+    <button class="nav-btn" id="addPageBtn" title="新增子目錄或頁碼">＋子目錄</button>
+    <button class="nav-btn pin-btn" id="pinCurrentReviewBtn">📌 加入複習註記</button>
   </div>
 </header>
 
@@ -267,25 +259,13 @@
 </aside>
 
 <div class="container">
-  <!-- 大分類：動態單元標籤 + 頁碼進度與複習清單 -->
+  <!-- 複習註記區（自動記錄當前單元＋頁碼＋日期，可自由刪除） -->
   <section class="tracker-panel">
-    <div>
-      <div class="tracker-row-title">
-        <span>📌 <span id="trackerCatName"></span> — 單元進度 / 待複習（<span id="reviewCount">0</span> 筆）</span>
-      </div>
-
-      <!-- 動態單元標籤（可自由新增/刪除） -->
-      <div class="tag-row" id="unitTagRow"></div>
-
-      <!-- 新增進度紀錄列 -->
-      <div class="bookmark-row">
-        <input type="text" id="pageRangeInput" placeholder="頁碼或範圍，如：p.10-11" />
-        <input type="date" id="reviewDateInput" title="日期" />
-        <button id="addReviewBtn">➕ 註記</button>
-      </div>
-
-      <div class="review-list" id="reviewList"></div>
+    <div class="tracker-row-title">
+      <span>📌 <span id="trackerCatName"></span> — 複習註記（<span id="reviewCount">0</span> 筆）</span>
+      <button id="clearAllReviewsBtn" style="min-height:30px; padding:2px 10px; font-size:0.82rem;">清空本類</button>
     </div>
+    <div class="review-list" id="reviewList"></div>
   </section>
 
   <!-- 單頁掌握進度條 -->
@@ -302,9 +282,9 @@
 
 <script>
   const MASTERED_PREFIX = "vocab_mastered_";
-  const CAT_TAGS_PREFIX = "vocab_cat_tags_";
-  const CAT_REVIEW_PREFIX = "vocab_cat_unit_logs_";
-  const LAST_STATE_KEY = "vocab_last_state_v3";
+  const CUSTOM_CATALOG_KEY = "vocab_custom_catalog_v1";
+  const CAT_REVIEW_PREFIX = "vocab_cat_unit_logs_v2_";
+  const LAST_STATE_KEY = "vocab_last_state_v4";
   const THEME_KEY = "vocab_pwa_theme";
 
   let catalog = [];
@@ -312,7 +292,6 @@
   let currentUnitId = "";
   let currentPageId = "";
   let currentItems = [];
-  let selectedTag = "";
   let masteredSet = new Set();
   let hideZh = false;
   let hideEn = false;
@@ -326,13 +305,13 @@
   const catTabs = document.getElementById("catTabs");
   const unitSelect = document.getElementById("unitSelect");
   const pageSelect = document.getElementById("pageSelect");
+  const addUnitBtn = document.getElementById("addUnitBtn");
+  const addPageBtn = document.getElementById("addPageBtn");
+  const pinCurrentReviewBtn = document.getElementById("pinCurrentReviewBtn");
   const trackerCatName = document.getElementById("trackerCatName");
-  const unitTagRow = document.getElementById("unitTagRow");
-  const pageRangeInput = document.getElementById("pageRangeInput");
-  const reviewDateInput = document.getElementById("reviewDateInput");
-  const addReviewBtn = document.getElementById("addReviewBtn");
   const reviewList = document.getElementById("reviewList");
   const reviewCount = document.getElementById("reviewCount");
+  const clearAllReviewsBtn = document.getElementById("clearAllReviewsBtn");
   const container = document.getElementById("cardsContainer");
   const drawerList = document.getElementById("drawerList");
   const drawer = document.getElementById("drawer");
@@ -341,147 +320,159 @@
   const progressBar = document.getElementById("progressBar");
   const topBtn = document.getElementById("topBtn");
 
-  // 預設日期為今天 (YYYY-MM-DD)
   function getTodayStr() {
     const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
+    return `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, "0")}/${String(d.getDate()).padStart(2, "0")}`;
   }
-  reviewDateInput.value = getTodayStr();
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   }
 
-  // ---- 動態單元標籤 Storage ----
-  function getUnitTags(catId) {
-    try {
-      const raw = localStorage.getItem(CAT_TAGS_PREFIX + catId);
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (Array.isArray(parsed) && parsed.length) return parsed;
-      }
-    } catch {}
-    return ["Unit 1", "Unit 2"];
+  // ---- 自訂動態目錄（合併 units.json 與使用者新增的 Unit / 子目錄） ----
+  function getCustomCatalog() {
+    try { return JSON.parse(localStorage.getItem(CUSTOM_CATALOG_KEY)) || {}; } catch { return {}; }
   }
-  function saveUnitTags(catId, tags) {
-    localStorage.setItem(CAT_TAGS_PREFIX + catId, JSON.stringify(tags));
+  function saveCustomCatalog(obj) {
+    localStorage.setItem(CUSTOM_CATALOG_KEY, JSON.stringify(obj));
+  }
+  function mergeCustomCatalog(baseCatalog) {
+    const custom = getCustomCatalog();
+    return baseCatalog.map(cat => {
+      const catCustom = custom[cat.categoryId] || { units: [], pages: {} };
+      const mergedUnits = cat.units.map(u => {
+        const extraPages = catCustom.pages?.[u.unitId] || [];
+        return { ...u, pages: [...u.pages, ...extraPages] };
+      });
+      catCustom.units.forEach(cu => {
+        if (!mergedUnits.some(u => u.unitId === cu.unitId)) {
+          const extraPages = catCustom.pages?.[cu.unitId] || [];
+          mergedUnits.push({ ...cu, pages: [...(cu.pages || []), ...extraPages] });
+        }
+      });
+      return { ...cat, units: mergedUnits };
+    });
   }
 
-  // ---- 單元進度 / 待複習紀錄 Storage ----
+  // ---- 複習註記 Storage ----
   function getReviews(catId) {
-    try {
-      const raw = localStorage.getItem(CAT_REVIEW_PREFIX + catId);
-      return raw ? JSON.parse(raw) : [];
-    } catch { return []; }
+    try { return JSON.parse(localStorage.getItem(CAT_REVIEW_PREFIX + catId)) || []; } catch { return []; }
   }
   function saveReviews(catId, list) {
     localStorage.setItem(CAT_REVIEW_PREFIX + catId, JSON.stringify(list));
   }
 
-  function renderUnitTags() {
-    const tags = getUnitTags(currentCatId);
-    if (!tags.includes(selectedTag)) selectedTag = tags[0] || "";
-    unitTagRow.innerHTML = "";
-
-    tags.forEach(tag => {
-      const el = document.createElement("span");
-      el.className = `unit-tag ${tag === selectedTag ? "active" : ""}`;
-      el.innerHTML = `<span>${tag}</span>`;
-      el.addEventListener("click", () => {
-        selectedTag = tag;
-        renderUnitTags();
-      });
-
-      const delBtn = document.createElement("span");
-      delBtn.className = "unit-tag-del";
-      delBtn.textContent = "×";
-      delBtn.title = `刪除「${tag}」標籤`;
-      delBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (!confirm(`確定要刪除單元標籤「${tag}」嗎？（已註記的紀錄會保留）`)) return;
-        const next = getUnitTags(currentCatId).filter(t => t !== tag);
-        saveUnitTags(currentCatId, next);
-        if (selectedTag === tag) selectedTag = next[0] || "";
-        renderUnitTags();
-      });
-
-      el.appendChild(delBtn);
-      unitTagRow.appendChild(el);
-    });
-
-    const addBtn = document.createElement("button");
-    addBtn.className = "add-tag-btn";
-    addBtn.textContent = "＋ 新增標籤";
-    addBtn.addEventListener("click", () => {
-      const name = prompt("請輸入新的單元標籤名稱（例如：Unit 3、Chapter 2）：");
-      if (!name || !name.trim()) return;
-      const clean = name.trim();
-      const current = getUnitTags(currentCatId);
-      if (!current.includes(clean)) {
-        current.push(clean);
-        saveUnitTags(currentCatId, current);
-      }
-      selectedTag = clean;
-      renderUnitTags();
-    });
-    unitTagRow.appendChild(addBtn);
-  }
-
   function renderTrackerPanel() {
     const cat = catalog.find(c => c.categoryId === currentCatId);
     trackerCatName.textContent = cat ? cat.categoryTitle : "";
-    renderUnitTags();
-
     const reviews = getReviews(currentCatId);
     reviewCount.textContent = reviews.length;
     reviewList.innerHTML = "";
+
     if (!reviews.length) {
-      reviewList.innerHTML = `<div class="empty-tip">尚無紀錄。選上方單元標籤、輸入頁碼（如 p.10-11），按「➕ 註記」即可保存。</div>`;
+      reviewList.innerHTML = `<div class="empty-tip">目前沒有複習註記。切換到想記的單元與頁碼後，點上方「📌 加入複習註記」即可自動記下日期。</div>`;
       return;
     }
 
     reviews.forEach(item => {
       const row = document.createElement("div");
       row.className = "review-item";
-      row.innerHTML = `
-        <div class="review-item-main">
-          ${item.tag ? `<span class="review-badge">${item.tag}</span>` : ""}
-          <span>${item.text}</span>
-          ${item.date ? `<span class="review-date">${item.date}</span>` : ""}
-        </div>
+      const main = document.createElement("div");
+      main.className = "review-item-main";
+      main.title = "點擊跳轉回此單元頁面";
+      main.innerHTML = `
+        <span class="review-badge">${item.unitTitle}</span>
+        <span class="review-text">${item.pageLabel}</span>
+        <span class="review-date">📅 ${item.date}</span>
       `;
+      main.addEventListener("click", () => {
+        if (item.unitId && item.pageId) selectUnitAndPage(item.unitId, item.pageId);
+      });
+
       const delBtn = document.createElement("button");
       delBtn.className = "review-del-btn";
-      delBtn.textContent = "✓ 完成";
+      delBtn.textContent = "刪除";
       delBtn.addEventListener("click", () => {
         const next = getReviews(currentCatId).filter(r => r.uid !== item.uid);
         saveReviews(currentCatId, next);
         renderTrackerPanel();
       });
+
+      row.appendChild(main);
       row.appendChild(delBtn);
       reviewList.appendChild(row);
     });
   }
 
-  function addUnitLog() {
-    const text = pageRangeInput.value.trim();
-    if (!text) return;
+  // 一鍵將「目前所在的單元＋頁碼＋今天日期」加入複習註記
+  pinCurrentReviewBtn.addEventListener("click", () => {
+    const cat = catalog.find(c => c.categoryId === currentCatId);
+    const unit = cat?.units.find(u => u.unitId === currentUnitId);
+    const page = unit?.pages.find(p => p.pageId === currentPageId);
+    if (!unit || !page) return;
+
     const reviews = getReviews(currentCatId);
     reviews.unshift({
       uid: Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-      tag: selectedTag,
-      text,
-      date: reviewDateInput.value || getTodayStr()
+      unitId: unit.unitId,
+      unitTitle: unit.unitTitle,
+      pageId: page.pageId,
+      pageLabel: page.label,
+      date: getTodayStr()
     });
     saveReviews(currentCatId, reviews);
-    pageRangeInput.value = "";
     renderTrackerPanel();
-  }
-  addReviewBtn.addEventListener("click", addUnitLog);
-  pageRangeInput.addEventListener("keydown", (e) => { if (e.key === "Enter") addUnitLog(); });
+
+    const orig = pinCurrentReviewBtn.textContent;
+    pinCurrentReviewBtn.textContent = "✅ 已加入";
+    setTimeout(() => pinCurrentReviewBtn.textContent = orig, 1000);
+  });
+
+  clearAllReviewsBtn.addEventListener("click", () => {
+    if (!confirm("確定要清空此分類的所有複習註記嗎？")) return;
+    saveReviews(currentCatId, []);
+    renderTrackerPanel();
+  });
+
+  // 動態新增 Unit
+  addUnitBtn.addEventListener("click", () => {
+    const name = prompt("請輸入要新增的單元名稱（例如：Unit 2）：");
+    if (!name || !name.trim()) return;
+    const cleanName = name.trim();
+    const newUnitId = `${currentCatId}-custom-${Date.now()}`;
+    const custom = getCustomCatalog();
+    if (!custom[currentCatId]) custom[currentCatId] = { units: [], pages: {} };
+    custom[currentCatId].units.push({ unitId: newUnitId, unitTitle: cleanName, pages: [] });
+    saveCustomCatalog(custom);
+
+    const cat = catalog.find(c => c.categoryId === currentCatId);
+    cat.units.push({ unitId: newUnitId, unitTitle: cleanName, pages: [] });
+    renderUnitOptions(cat);
+    selectUnitAndPage(newUnitId, null);
+  });
+
+  // 動態新增子目錄 / 頁碼
+  addPageBtn.addEventListener("click", () => {
+    if (!currentUnitId) return;
+    const label = prompt("請輸入新的子目錄或頁碼（例如：p.10-11）：");
+    if (!label || !label.trim()) return;
+    const cleanLabel = label.trim();
+    const newPageId = `${currentUnitId}-p-${Date.now()}`;
+    const newPage = { pageId: newPageId, label: cleanLabel, file: "" };
+
+    const custom = getCustomCatalog();
+    if (!custom[currentCatId]) custom[currentCatId] = { units: [], pages: {} };
+    if (!custom[currentCatId].pages[currentUnitId]) custom[currentCatId].pages[currentUnitId] = [];
+    custom[currentCatId].pages[currentUnitId].push(newPage);
+    saveCustomCatalog(custom);
+
+    const cat = catalog.find(c => c.categoryId === currentCatId);
+    const unit = cat?.units.find(u => u.unitId === currentUnitId);
+    if (unit) {
+      unit.pages.push(newPage);
+      selectUnitAndPage(currentUnitId, newPageId);
+    }
+  });
 
   // ---- 三層目錄載入 ----
   function loadMastered(pageId) {
@@ -510,19 +501,21 @@
     });
   }
 
-  async function selectCategory(catId) {
-    const cat = catalog.find(c => c.categoryId === catId);
-    if (!cat) return;
-    currentCatId = catId;
-    selectedTag = "";
-    renderCatTabs();
-    renderTrackerPanel();
-
+  function renderUnitOptions(cat) {
     unitSelect.innerHTML = "";
     cat.units.forEach(u => {
       const opt = document.createElement("option");
       opt.value = u.unitId; opt.textContent = u.unitTitle; unitSelect.appendChild(opt);
     });
+  }
+
+  async function selectCategory(catId) {
+    const cat = catalog.find(c => c.categoryId === catId);
+    if (!cat) return;
+    currentCatId = catId;
+    renderCatTabs();
+    renderTrackerPanel();
+    renderUnitOptions(cat);
     const firstUnit = cat.units[0];
     if (firstUnit) await selectUnitAndPage(firstUnit.unitId, firstUnit.pages[0]?.pageId);
   }
@@ -539,12 +532,19 @@
       const opt = document.createElement("option");
       opt.value = p.pageId; opt.textContent = p.label; pageSelect.appendChild(opt);
     });
+
     const targetPage = unit.pages.find(p => p.pageId === pageId) || unit.pages[0];
     if (targetPage) {
       currentPageId = targetPage.pageId;
       pageSelect.value = currentPageId;
       saveLastState();
       await loadPageData(targetPage);
+    } else {
+      currentPageId = "";
+      currentItems = [];
+      masteredSet = new Set();
+      updateProgress();
+      container.innerHTML = `<div class="status-banner">此單元尚未建立子目錄，請點上方「＋子目錄」新增（例如 p.10-11）。</div>`;
     }
   }
 
@@ -552,6 +552,13 @@
   pageSelect.addEventListener("change", (e) => selectUnitAndPage(currentUnitId, e.target.value));
 
   async function loadPageData(pageMeta) {
+    if (!pageMeta.file) {
+      currentItems = [];
+      masteredSet = new Set();
+      updateProgress();
+      container.innerHTML = `<div class="status-banner">這是自訂子目錄「${pageMeta.label}」（尚未連結 .json 單字檔）。<br>你一樣可以直接點上方「📌 加入複習註記」記錄進度！</div>`;
+      return;
+    }
     container.innerHTML = `<div class="status-banner">正在載入 ${pageMeta.label}...</div>`;
     try {
       const res = await fetch(pageMeta.file);
@@ -569,7 +576,8 @@
     try {
       const res = await fetch("./data/units.json");
       if (!res.ok) throw new Error("無法讀取 units.json");
-      catalog = await res.json();
+      const baseCatalog = await res.json();
+      catalog = mergeCustomCatalog(baseCatalog);
 
       let last = null;
       try { last = JSON.parse(localStorage.getItem(LAST_STATE_KEY)); } catch {}
@@ -579,12 +587,7 @@
       currentCatId = validCat.categoryId;
       renderCatTabs();
       renderTrackerPanel();
-
-      unitSelect.innerHTML = "";
-      validCat.units.forEach(u => {
-        const opt = document.createElement("option");
-        opt.value = u.unitId; opt.textContent = u.unitTitle; unitSelect.appendChild(opt);
-      });
+      renderUnitOptions(validCat);
       const validUnit = validCat.units.find(u => u.unitId === last?.unitId) || validCat.units[0];
       await selectUnitAndPage(validUnit.unitId, last?.pageId);
     } catch (err) {
@@ -817,7 +820,7 @@
     e.target.textContent = nextTheme === "dark" ? "☀️" : "🌙";
   });
   document.getElementById("resetProgressBtn").addEventListener("click", () => {
-    if (!confirm("確定要重置本頁的掌握進度嗎？（不會影響上方的單元註記）")) return;
+    if (!confirm("確定要重置本頁的掌握進度嗎？（不會影響上方的複習註記）")) return;
     masteredSet.clear(); saveMastered(currentPageId); updateProgress(); render();
   });
 
