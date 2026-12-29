@@ -57,7 +57,7 @@
       z-index: 100;
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: calc(12px + env(safe-area-inset-top)) 16px 12px;
+      padding: calc(12px + env(safe-area-inset-top)) 16px 14px;
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -77,12 +77,12 @@
 
     .cat-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .cat-tab {
-      padding: 8px 6px; border-radius: 8px; border: 1px solid var(--border);
+      padding: 10px 6px; min-height: 44px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg); color: var(--muted); font-weight: 600; font-size: 0.94rem; text-align: center; cursor: pointer;
     }
     .cat-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* 寬敞不擠在一起的單元／頁碼選單列 */
+    /* 寬敞不擠在一起的單元／頁碼選單列（加厚好點擊） */
     .sub-nav {
       display: flex;
       gap: 10px;
@@ -93,8 +93,10 @@
       flex: 1 1 200px;
       min-width: 180px;
       width: 100%;
-      padding: 9px 14px;
-      font-size: 0.98rem;
+      min-height: 48px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      font-weight: 500;
     }
     .pin-btn {
       flex: 0 0 auto;
@@ -102,29 +104,39 @@
       color: var(--accent);
       border-color: var(--accent);
       font-weight: 600;
-      padding: 9px 16px;
+      min-height: 48px;
+      padding: 12px 16px;
       white-space: nowrap;
     }
     @media (max-width: 600px) {
       .sub-nav {
         flex-direction: column;
         align-items: stretch;
+        gap: 10px;
       }
-      .sub-nav select,
+      .sub-nav select {
+        width: 100%;
+        flex: none;
+        min-height: 52px;
+        padding: 14px 16px;
+        font-size: 1.05rem;
+      }
       .pin-btn {
         width: 100%;
         flex: none;
+        min-height: 50px;
+        padding: 12px 16px;
+        font-size: 1.02rem;
       }
     }
 
-    button, select, input[type="text"], input[type="date"] {
+    button, select, input[type="text"], input[type="date"], textarea {
       background: var(--bg); color: var(--text); border: 1px solid var(--border);
-      padding: 8px 12px; min-height: 42px; border-radius: 8px; font-size: 0.95rem; transition: all 0.15s;
+      padding: 8px 12px; min-height: 42px; border-radius: 10px; font-size: 0.96rem;
+      font-family: inherit; transition: all 0.15s;
     }
     button { cursor: pointer; }
     button:hover { border-color: var(--accent); color: var(--accent); }
-    button.recording { background: var(--danger); color: #fff; border-color: var(--danger); animation: pulse 1.2s infinite; }
-    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.7; } }
 
     .container { max-width: 960px; margin: 18px auto; padding: 0 14px; }
 
@@ -230,14 +242,28 @@
     .chunk-en { font-weight: 500; margin-bottom: 4px; }
     .chunk-zh { color: var(--muted); font-size: 1rem; }
 
-    .practice-section { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 10px; }
+    .practice-section { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--border); display: flex; flex-direction: column; gap: 12px; }
     .quiz-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    .quiz-input { flex: 1; min-width: 190px; }
+    .quiz-input { flex: 1; min-width: 190px; min-height: 46px; }
+
+    /* 加胖的多行句子練習輸入框 */
+    .sentence-block { display: flex; flex-direction: column; gap: 8px; }
+    .sentence-input {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-size: 1rem;
+      line-height: 1.55;
+      resize: vertical;
+    }
+    .sentence-input:focus, .quiz-input:focus { outline: none; border-color: var(--accent); }
+    .sentence-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+
     .feedback { font-size: 0.95rem; font-weight: 600; }
     .feedback.ok { color: var(--success); }
     .feedback.err { color: var(--danger); }
 
-    .speech-result { padding: 10px 12px; border-radius: 8px; background: var(--bg); font-size: 1rem; line-height: 1.7; display: none; }
+    .speech-result { padding: 12px 14px; border-radius: 10px; background: var(--bg); font-size: 1rem; line-height: 1.75; display: none; }
     .speech-result.show { display: block; }
     .word-ok { color: var(--success); font-weight: 600; }
     .word-miss { color: var(--danger); text-decoration: line-through; margin-right: 2px; }
@@ -324,12 +350,6 @@
   let masteredSet = new Set();
   let hideZh = false;
   let hideEn = false;
-  let activeRecognition = null;
-  let activeMicBtn = null;
-  let userStopped = false;
-  let savedTranscript = "";
-
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
 
   const mainHeader = document.getElementById("mainHeader");
   const catTabs = document.getElementById("catTabs");
@@ -419,7 +439,6 @@
     });
   }
 
-  // 一鍵將「目前所在的單元＋頁碼＋今天日期」加入複習註記
   pinCurrentReviewBtn.addEventListener("click", () => {
     const cat = catalog.find(c => c.categoryId === currentCatId);
     const unit = cat?.units.find(u => u.unitId === currentUnitId);
@@ -449,7 +468,7 @@
     renderTrackerPanel();
   });
 
-  // ---- 三層目錄載入（純由 data/units.json 動態驅動） ----
+  // ---- 三層目錄載入 ----
   function loadMastered(pageId) {
     try {
       const raw = localStorage.getItem(MASTERED_PREFIX + pageId);
@@ -677,12 +696,14 @@
             <button onclick="checkAnswer(this.previousElementSibling, ${item.id})">檢查</button>
             <span class="feedback" id="fb-${item.id}"></span>
           </div>
-          <div class="quiz-row">
-            <button id="mic-${item.id}" onclick="toggleSpeech(${item.id}, this)">🎤 唸例句</button>
-            <input type="text" class="quiz-input" id="spoken-${item.id}" placeholder="語音辨識結果或手動輸入..." onkeydown="if(event.key==='Enter') checkSpeech(${item.id})">
-            <button onclick="checkSpeech(${item.id})">比對</button>
+          <div class="sentence-block">
+            <textarea class="sentence-input" id="typed-sent-${item.id}" placeholder="請在此輸入完整英文例句，方便檢查拼寫與句型..."></textarea>
+            <div class="sentence-actions">
+              <button onclick="clearSentence(${item.id})">清除</button>
+              <button onclick="checkSentence(${item.id})">檢查句子</button>
+            </div>
+            <div class="speech-result" id="sent-res-${item.id}"></div>
           </div>
-          <div class="speech-result" id="speech-res-${item.id}"></div>
         </div>
         <details>
           <summary>💡 補充 / 適用情境 / 衍生字</summary>
@@ -715,54 +736,45 @@
     return str.toLowerCase().replace(/[.,!?;:"'()\[\]]/g, "").trim().split(/\s+/).filter(Boolean);
   }
 
-  window.toggleSpeech = (id, btn) => {
-    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRec) { alert("此瀏覽器不支援語音辨識，可直接輸入或改用 Safari / Chrome。"); return; }
-    if (activeRecognition && activeMicBtn === btn) { userStopped = true; activeRecognition.stop(); return; }
-    if (activeRecognition) { userStopped = true; activeRecognition.stop(); }
-
-    const inputEl = document.getElementById(`spoken-${id}`);
-    const resEl = document.getElementById(`speech-res-${id}`);
-    userStopped = false; savedTranscript = ""; inputEl.value = ""; resEl.classList.remove("show");
-
-    const recognition = new SpeechRec();
-    recognition.lang = "en-US"; recognition.interimResults = true; recognition.continuous = !isIOS;
-    btn.classList.add("recording"); btn.textContent = "⏹ 停止";
-    activeRecognition = recognition; activeMicBtn = btn;
-
-    recognition.onresult = (event) => {
-      let currentSessionText = "";
-      for (let i = 0; i < event.results.length; i++) currentSessionText += event.results[i][0].transcript + " ";
-      inputEl.value = (savedTranscript + " " + currentSessionText).trim();
-    };
-    recognition.onerror = (event) => { if (event.error !== "no-speech") { userStopped = true; alert("語音辨識錯誤：" + event.error); } };
-    recognition.onend = () => {
-      if (!isIOS && !userStopped && activeMicBtn === btn) {
-        savedTranscript = inputEl.value.trim(); try { recognition.start(); } catch (e) {} return;
-      }
-      btn.classList.remove("recording"); btn.textContent = "🎤 唸例句";
-      activeRecognition = null; activeMicBtn = null;
-    };
-    recognition.start();
+  window.clearSentence = (id) => {
+    const inputEl = document.getElementById(`typed-sent-${id}`);
+    const resEl = document.getElementById(`sent-res-${id}`);
+    inputEl.value = "";
+    resEl.classList.remove("show");
+    resEl.innerHTML = "";
   };
 
-  window.checkSpeech = (id) => {
+  window.checkSentence = (id) => {
     const item = currentItems.find(x => x.id === id);
-    const inputEl = document.getElementById(`spoken-${id}`);
-    const resEl = document.getElementById(`speech-res-${id}`);
-    const spokenText = inputEl.value.trim();
-    if (!spokenText) { resEl.classList.add("show"); resEl.innerHTML = `<span class="feedback err">請先按下「唸例句」或輸入句子。</span>`; return; }
+    const inputEl = document.getElementById(`typed-sent-${id}`);
+    const resEl = document.getElementById(`sent-res-${id}`);
+    const typedText = inputEl.value.trim();
+
+    if (!typedText) {
+      resEl.classList.add("show");
+      resEl.innerHTML = `<span class="feedback err">請先在上方框內輸入英文例句。</span>`;
+      return;
+    }
 
     const targetWords = normalizeSentence(item.chunkEn);
-    const spokenWords = normalizeSentence(spokenText);
+    const typedWords = normalizeSentence(typedText);
     let matchCount = 0;
+
     const htmlParts = targetWords.map((word, idx) => {
-      if (spokenWords[idx] === word || spokenWords.includes(word)) { matchCount++; return `<span class="word-ok">${word}</span>`; }
-      return `<span class="word-miss">${spokenWords[idx] || "___"}</span><span class="word-expect">(${word})</span>`;
+      if (typedWords[idx] === word || typedWords.includes(word)) {
+        matchCount++;
+        return `<span class="word-ok">${word}</span>`;
+      }
+      return `<span class="word-miss">${typedWords[idx] || "___"}</span><span class="word-expect">(${word})</span>`;
     });
+
     const score = Math.round((matchCount / targetWords.length) * 100);
-    const badge = score === 100 ? `<span class="feedback ok">🎉 完全正確！(100%)</span>` : `<span class="feedback ${score >= 70 ? "ok" : "err"}">準確度：${score}%</span>`;
-    resEl.classList.add("show"); resEl.innerHTML = `${badge}<div style="margin-top:6px;">比對結果：${htmlParts.join(" ")}</div>`;
+    const badge = score === 100
+      ? `<span class="feedback ok">🎉 完全正確！(100%)</span>`
+      : `<span class="feedback ${score >= 70 ? "ok" : "err"}">準確度：${score}%</span>`;
+
+    resEl.classList.add("show");
+    resEl.innerHTML = `${badge}<div style="margin-top:6px;">比對結果：${htmlParts.join(" ")}</div>`;
   };
 
   const savedTheme = localStorage.getItem(THEME_KEY);
